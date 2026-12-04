@@ -1,0 +1,17 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: nginx-vpa
+spec:
+  targetRef:
+    apiVersion: "apps/v1"
+    kind: Deployment
+    name: nginx-deploy
+  updatePolicy:
+    # UpdateMode options:
+    # "Off"     - VPA only recommends resources, does NOT apply them.
+    # "Initial" - VPA sets recommends resources at pod creation, no changes after.
+    # "Recreate" - VPA automatically updates resources and restarts pods as needed.
+    # "InPlace" - Live resizing without pod evictions.
+    # "InPlaceOrRecreate" - Modern workloads wanting in-place updates with eviction fallback.
+    updateMode: "InPlaceOrRecreate"
