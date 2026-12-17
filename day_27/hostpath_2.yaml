@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-example-2
+  labels:
+    name: busybox-pod
+spec:
+  nodeName: my-second-cluster-worker2
+  volumes:
+  - name: host-volume
+    hostPath:
+      path: /tmp/hostfile
+      type: FileOrCreate
+  containers:
+  - name: busybox-container
+    image: busybox
+    command: ["sh", "-c", "cat /data && sleep 3600"]
+    volumeMounts:
+    - mountPath: /data
+      name: host-volume
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "500m"
+      limits:
+        memory: "256Mi"
+        cpu: "500m"
