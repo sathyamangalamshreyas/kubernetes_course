@@ -212,4 +212,10 @@ poetry.toml
 pyrightconfig.json
 
 autoscaler/
+
+# Keys and certificates
+*.crt
+*.csr
+*.key
+
 # End of https://www.toptal.com/developers/gitignore/api/python,macos
